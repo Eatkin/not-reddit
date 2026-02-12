@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/static/style.css">
+  <title>Better Reddit</title>
+</head>
+
+<body>
+  <header>
+    <h1>Welcome to Better Reddit</h1>
+    <nav>
+      <ul>
+        <li><a href="/feed/{{ 'r/all.rss' | urlencode }}" target="_self">All</a></li>
+        <li><a href="/feed/{{ 'r/popular.rss' | urlencode }}" target="_self">Popular</a></li>
+        <li><a href="/feed/new.rss" target="_self">New</a></li>
+        <li><a href="#" id="customFeedLink">Custom feed</a></li>
+      </ul>
+    </nav>
+
+    <div id="customFeedBox" style="display:none;">
+      <label for="customFeedInput">Enter custom feed:</label>
+      <input type="text" id="customFeedInput" placeholder="e.g. r/askreddit.rss">
+      <button onclick="submitCustomFeed()">Submit</button>
+    </div>
+
+    <script>
+      document.getElementById('customFeedLink').addEventListener('click', function() {
+        const box = document.getElementById('customFeedBox');
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+      });
+
+      function submitCustomFeed() {
+        const input = document.getElementById('customFeedInput').value.trim();
+        if (input) {
+          const feedUrl = input;
+          // Redirect
+          window.location.href = `/feed/${encodeURIComponent(feedUrl)}`;
+        }
+      }
+    </script>
+  </header>
+
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <footer>
+    <h2>About</h2>
+    <p>Beter Reddit uses Reddit's RSS feeds to display the latest posts. No need to actually visit Reddit! (But you can if you want to.)</p>
+    <p>Better Reddit has benefits such as additional privacy, no ads, and not having to get lost in endless stupid comment threads (unless you want to).</p>
+    <p>Is it jank as hell, difficult to use, missing features, and not very pretty? Yes. But it's better than Reddit.</p>
+    <p>It's also open source under the <i>Do What The Fuck You Want Licence</i>.</p>
+    <p>May frequently crash due to 429 errors from Reddit aggressively not allowing RSS feed access because they probably consider it bypassing the API so fuck me for wanting to access <i>MY OWN FEED</i> through <i>MY OWN RSS WRAPPER</i> right?
+    <p>&copy; 2025 Better Reddit. All rights reserved.</p>
+  </footer>
+
+
+</body>
+
+</html>

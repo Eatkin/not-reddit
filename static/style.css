@@ -1,0 +1,226 @@
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  /* Classic, simple font */
+  background-color: #f4f4f4;
+  /* Light grey background */
+  color: #333;
+  /* Dark grey text for better readability */
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/* Header Styles */
+header {
+  background-color: #fff;
+  padding: 30px 20px;
+  margin-bottom: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+nav {
+  background-color: #fff;
+  /* White background for posts */
+  margin-bottom: 10px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+nav ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  /* Horizontal layout */
+  justify-content: space-around;
+  /* Even spacing between links */
+}
+
+nav li {
+  display: inline-block;
+  margin-right: 20px;
+  border: none;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  font-size: 1.1em;
+  padding: 8px 15px;
+  transition: background-color 0.3s ease;
+  border-radius: 5px;
+}
+
+nav a:hover {
+  background-color: #ddd;
+}
+
+/* Custom Feed Box Styles */
+#customFeedBox {
+  display: none;
+  margin-top: 20px;
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#customFeedBox input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#customFeedBox button {
+  margin-top: 15px;
+  padding: 10px 15px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#customFeedBox button:hover {
+  background-color: #555;
+}
+
+/* Section Styles */
+#posts {
+  max-width: 960px;
+  margin: 0 auto;
+  /* Centering the content */
+}
+
+h2 {
+  font-size: 1.8em;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+ul {
+  list-style-type: none;
+}
+
+li {
+  background-color: #fff;
+  /* White background for posts */
+  margin-bottom: 10px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  /* Light border to separate posts */
+  border-radius: 5px;
+}
+
+h3 {
+  font-size: 1.5em;
+  margin-bottom: 10px;
+}
+
+a {
+  color: #337ab7;
+  /* Muted blue, classic web link colour */
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Subreddit and Text Content Styling */
+p {
+  font-size: 1em;
+  color: #666;
+  /* Muted text for subreddit */
+  margin-bottom: 10px;
+}
+
+div {
+  font-size: 0.9em;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+/* Image Styles */
+.img-container-thumbnail {
+  text-align: center;
+  margin-bottom: 10px;
+  max-height: 200px;
+  overflow: hidden;
+}
+
+img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: 1px solid #ccc;
+  padding: 5px;
+  background-color: #f9f9f9;
+}
+
+/* Post content */
+#post-content {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin: 20px auto;
+}
+
+#post-content .md {
+  text-align: left;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  /* Removes unnecessary spacing between cells */
+}
+
+td {
+  display: block;
+  /* Make each td take up a new line */
+  margin-bottom: 10px;
+  /* Space between rows */
+}
+
+td a {
+  display: block;
+  /* Make links display as blocks so they are on new lines */
+  margin-bottom: 5px;
+  /* Space between links */
+}
+
+/* Read More Link */
+a[href^="http"] {
+  font-size: 0.9em;
+  color: #666;
+  border-top: 1px solid #ddd;
+  padding-top: 5px;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+a[href^="http"]:hover {
+  color: #337ab7;
+  /* Highlight on hover */
+  border-top: 1px solid #337ab7;
+}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section id="post-content">
+  <h2>
+    {{ post.title }}
+  </h2>
+  <p><strong>Subreddit:</strong>
+    {{ post.subreddit }}
+  </p>
+  <div>
+    <p>
+      {{ post.content | safe }}
+    </p>
+  </div>
+</section>
+{% endblock %}

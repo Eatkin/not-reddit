@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section id="posts">
+  <h2>Latest Posts</h2>
+  <ul>
+    {% for entry in entries %}
+    <li>
+      <h3><a href="/{{ feed_url|urlencode }}/{{ loop.index0 }} " target="_blank">
+          {{ entry.title }}</a></h3>
+      <p><strong>Subreddit:</strong>
+        {{ entry.subreddit }}
+      </p>
+
+      {% if '<img' in entry.content %}
+      {% set img_start = entry.content.find('<img') %}
+      {% set img_end = entry.content.find('>', img_start) %}
+      {% set img_tag = entry.content[img_start:img_end + 1] %}
+      <div class="img-container-thumbnail">
+        {{ img_tag | safe }}
+      </div>
+      {% else %}
+      <div>
+        {{ entry.content_raw[:200] | safe }}...
+      </div>
+      {% endif %}
+
+      <a href="{{ entry.post_url }}">Read more</a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
